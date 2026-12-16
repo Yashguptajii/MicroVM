@@ -310,6 +310,41 @@ Firecracker
 MicroVM (Kernel + RootFS + Your Microservice)
 Depending on whether ? represents management/routing or network traffic, it fits in one of two places:Inside the MicroVM (inside the rootfs): Your actual microservice code runs inside the MicroVM (packaged in the rootfs alongside its runtime/dependencies) so it gets hardware-level isolation.Above Firecracker (?):Control plane / scheduler / orchestrator: Creates, configures, starts, and stops Firecracker microVMs via Firecracker's API (often through a wrapper or jailer).API gateway / reverse proxy / load balancer: Routes incoming Client requests to the right MicroVM's network interface or IP address. (In Firecracker, guest network traffic passes through a host TAP device and virtualized VirtIO network device rather than through the Firecracker management API itself.)
 
+Firecracker Components
 
+1. firecracker
+   - Creates MicroVMs
+   - Manages virtual hardware
+
+2. jailer
+   - Security sandbox
+
+3. Kernel
+   - Guest OS kernel
+
+4. RootFS
+   - Guest filesystem
+
+Hypervisor Responsibilities:-
+
+Virtual CPU
+Virtual RAM
+Device Emulation
+Boot Process
+
+Guest OS Responsibilities:-
+
+Process Management
+Memory Management
+Filesystem Access
+Networking
+
+Why 500ms is achievable:
+
+- Kernel is preloaded
+- RootFS already exists
+- Snapshots avoid full boot
+- VM pools avoid cold starts
+- No asset download during request processing
 ----------------------------------------------PHASE 3---------------------------------------------------------------------------------------------
 
